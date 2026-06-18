@@ -26,3 +26,18 @@ dev_dependencies:
   flutter_lints: ^5.0.0
   flutter_test:
     sdk: flutter
+
+vision model:
+ultralytics>=8.3.0
+
+opencv-python>=4.10.0
+
+numpy>=1.26.0
+
+tensorflow>=2.16.0
+
+onnx>=1.16.0
+
+onnxruntime>=1.18.0
+
+pillow>=10.0.0
