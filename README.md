@@ -43,7 +43,7 @@ Follow these steps to set up and run the object detection and vision system:
 ### 1. Clone the Project
 
 ```bash
-git clone <repository_url>
+git clone <[repository_url](https://github.com/mahmoudhazem72/Wheelsy)>
 cd wheelsy-vision
 
 ```
@@ -78,10 +78,9 @@ Ensure you have the following files present in the `AI Models/Vision Model/` dir
 
 ### 5. Run Object Detection
 
-*(Update the execution command below based on your specific main script from the vision folder)*
 
 ```bash
-python "Float1 export.py"
+python "Float16 export.py"
 
 ```
 
@@ -94,7 +93,7 @@ Follow these steps to set up and run the voice command and speech recognition sy
 ### 1. Clone the Project / Navigate to Directory
 
 ```bash
-git clone <repository_url>
+git clone <[repository_url](https://github.com/mahmoudhazem72/Wheelsy)>
 cd wheelsy-asr
 
 ```
