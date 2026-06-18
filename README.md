@@ -12,3 +12,12 @@ in Mobile Application:
 
 in The chair:
     just turn on it and make sure your legs isn't in front of the sensors
+
+Vision Module Setup and Execution
+ 1. Clone the Project
+ 2. Create Virtual Environment
+Activate the environment:
+3. Install Required Dependencies
+4.  Model Files
+5. Run Object Detection
+   
