@@ -2,11 +2,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/cubit/patient_cubit.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/cubit/patient_home_cubit.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/presentation/widgets/patient_home_body.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
-import 'package:wheelsy_version1_app/Core/services/ble_service.dart';
+
+
+import '../../../../Core/services/ble_service.dart';
+import '../../../../Core/themes/app_colors.dart';
+import '../../cubit/patient_cubit.dart';
+import '../../cubit/patient_home_cubit.dart';
+import '../widgets/patient_home_body.dart';
 
 class PatientHome extends StatefulWidget {
   const PatientHome({super.key});

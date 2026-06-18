@@ -16,4 +16,5 @@ class AppRoutes {
   static const String patientNotifications = '/patient-notifications';
   static const String allCaregivers = '/all-caregivers';
   static const String allPatients = '/all-patients';
+  static const String emergency = '/emergency';
 }

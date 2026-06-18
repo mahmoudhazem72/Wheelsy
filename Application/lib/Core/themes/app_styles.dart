@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
+import 'app_colors.dart';
 
 abstract class AppStyles {
   AppStyles._();

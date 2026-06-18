@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/cubit/patient_cubit.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/cubit/patient_cubit_state.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/presentation/widgets/custom_camera_button.dart';
-import 'package:wheelsy_version1_app/Features/VoiceControl/speech_command_widget.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../Core/routing/app_router.dart';
+import '../../../../Core/routing/app_routes.dart';
+import '../../../VoiceControl/speech_command_widget.dart';
+import '../../cubit/patient_cubit.dart';
+import '../../cubit/patient_cubit_state.dart';
+import 'custom_camera_button.dart';
 
 class CameraControllerButtons extends StatelessWidget {
   const CameraControllerButtons({super.key});
@@ -45,7 +49,7 @@ class CameraControllerButtons extends StatelessWidget {
                     icon: Icons.emergency_outlined,
                     text: 'Emergency',
                     isActive: true,
-                    onTap: (){},
+                    onTap:()=> context.go(AppRoutes.emergency),
                   ),
                 ],
               ),

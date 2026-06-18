@@ -1,23 +1,23 @@
 import 'package:go_router/go_router.dart';
-import 'package:wheelsy_version1_app/Core/routing/app_routes.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/presentation/views/all_caregivers_view.dart';
-import 'package:wheelsy_version1_app/Features/Auth/CaregiverLogin/presentation/views/caregiver_login_view.dart';
-import 'package:wheelsy_version1_app/Features/Auth/CaregiverRegister/presentation/views/caregiver_register_view.dart';
-import 'package:wheelsy_version1_app/Features/Auth/PatientRegister/presentation/views/patient_register_view.dart';
-import 'package:wheelsy_version1_app/Features/Auth/PatientScanQR/presentation/views/patient_scan_qr_view.dart';
-import 'package:wheelsy_version1_app/Features/Auth/PatinetLogin/presentation/views/patient_login_view.dart';
-import 'package:wheelsy_version1_app/Features/Auth/VerifyEmail/presentation/views/verify_email_view.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/cubit/caregiver_cubit/caregiver_dashboard_cubit.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/views/all_patients_page.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/views/caregiver_view.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/cubit/patient_home_cubit.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/presentation/views/patient_home.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/presentation/views/patient_notifications_view.dart';
-import 'package:wheelsy_version1_app/Features/SelectSide/presentation/views/selectSide_view.dart';
-import 'package:wheelsy_version1_app/Features/OnBoarding/presentation/views/onboarding_view1.dart';
-import 'package:wheelsy_version1_app/Features/Splash/presentation/views/splash_view.dart';
-
+import '../../Features/Auth/CaregiverLogin/presentation/views/caregiver_login_view.dart';
+import '../../Features/Auth/CaregiverRegister/presentation/views/caregiver_register_view.dart';
 import '../../Features/Auth/OtpEntry/presentation/views/otp_entry_view.dart';
+import '../../Features/Auth/PatientRegister/presentation/views/patient_register_view.dart';
+import '../../Features/Auth/PatientScanQR/presentation/views/patient_scan_qr_view.dart';
+import '../../Features/Auth/PatinetLogin/presentation/views/patient_login_view.dart';
+import '../../Features/Auth/VerifyEmail/presentation/views/verify_email_view.dart';
+import '../../Features/CaregiverSide/cubit/caregiver_cubit/caregiver_dashboard_cubit.dart';
+import '../../Features/CaregiverSide/presentation/views/all_patients_page.dart';
+import '../../Features/CaregiverSide/presentation/views/caregiver_view.dart';
+import '../../Features/OnBoarding/presentation/views/onboarding_view1.dart';
+import '../../Features/PatientSide/cubit/patient_home_cubit.dart';
+import '../../Features/PatientSide/presentation/views/all_caregivers_view.dart';
+import '../../Features/PatientSide/presentation/views/emergency_alert_view.dart';
+import '../../Features/PatientSide/presentation/views/patient_home.dart';
+import '../../Features/PatientSide/presentation/views/patient_notifications_view.dart';
+import '../../Features/SelectSide/presentation/views/selectSide_view.dart';
+import '../../Features/Splash/presentation/views/splash_view.dart';
+import 'app_routes.dart';
 
 class AppRouter {
   static final GoRouter appRouter = GoRouter(
@@ -104,6 +104,10 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.caregiverHome,
         builder: (context, state) => const CaregiverView(),
+      ),
+      GoRoute(
+        path: AppRoutes.emergency,
+        builder: (context, state) => const EmergencyAlertView(),
       ),
     ],
   );
