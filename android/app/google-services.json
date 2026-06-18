@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "124287366246",
+    "project_id": "wheelsy-1b2bf",
+    "storage_bucket": "wheelsy-1b2bf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:124287366246:android:bc7f946eca7a3e91cae9a7",
+        "android_client_info": {
+          "package_name": "com.example.wheelsy_version1_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3kcmlII7ka3dzE7VXSWRzOy6-k3r2AQo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
