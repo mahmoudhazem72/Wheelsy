@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
-import 'package:wheelsy_version1_app/core/themes/app_styles.dart';
+
+import '../themes/app_colors.dart';
+import '../themes/app_styles.dart';
+
 
 class ORLineDivider extends StatelessWidget {
   const ORLineDivider({

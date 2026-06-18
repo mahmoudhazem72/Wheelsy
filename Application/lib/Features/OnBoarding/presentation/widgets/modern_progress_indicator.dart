@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/core/utiles/methods/build_progress_indicator.dart';
+
+import '../../../../Core/utiles/methods/build_progress_indicator.dart';
 
 class ModernProgressIndicator extends StatelessWidget {
   final int currentIndex;

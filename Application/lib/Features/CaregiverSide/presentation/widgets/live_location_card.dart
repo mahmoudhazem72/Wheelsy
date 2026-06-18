@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/widgets/address_icon_with_text.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/widgets/styled_card.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
-import 'package:wheelsy_version1_app/core/themes/app_styles.dart';
-
+import '../../../../Core/themes/app_colors.dart';
+import '../../../../Core/themes/app_styles.dart';
+import 'address_icon_with_text.dart';
 import 'location_or_accuracy_info.dart';
+import 'styled_card.dart';
 
 class LiveLocationCard extends StatelessWidget {
   final String address;

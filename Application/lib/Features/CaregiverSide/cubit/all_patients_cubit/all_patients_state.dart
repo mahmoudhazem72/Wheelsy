@@ -1,4 +1,4 @@
-import 'package:wheelsy_version1_app/Core/utiles/models/patient_model.dart';
+import '../../../../Core/utiles/models/patient_model.dart';
 
 abstract class AllPatientsState {}
 

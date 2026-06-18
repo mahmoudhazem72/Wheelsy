@@ -5,8 +5,9 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/foundation.dart';
-import 'package:wheelsy_version1_app/Core/helper/model_helper_files/test_model.dart';
-import 'package:wheelsy_version1_app/Core/helper/model_helper_files/yolo_detection.dart';
+
+import 'model_helper_files/test_model.dart';
+import 'model_helper_files/yolo_detection.dart';
 
 class CameraStreamManager {
   int _frameCounter = 0;

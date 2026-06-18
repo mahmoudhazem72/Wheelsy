@@ -1,10 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
-import 'package:wheelsy_version1_app/Features/Auth/data/data_sources/auth_data_source.dart';
-import 'package:wheelsy_version1_app/Features/Auth/data/repositories_impl/auth_repo_impl.dart';
-import 'package:wheelsy_version1_app/Features/Auth/domain/repositories/auth_repo.dart';
-import 'package:wheelsy_version1_app/Features/Auth/presentation/manager/auth_bloc/auth_bloc.dart';
+
+import '../../Features/Auth/data/data_sources/auth_data_source.dart';
+import '../../Features/Auth/data/repositories_impl/auth_repo_impl.dart';
+import '../../Features/Auth/domain/repositories/auth_repo.dart';
+import '../../Features/Auth/presentation/manager/auth_bloc/auth_bloc.dart';
 
 final sl = GetIt.instance;
 

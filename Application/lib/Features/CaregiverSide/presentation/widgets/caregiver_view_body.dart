@@ -2,17 +2,16 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:wheelsy_version1_app/Core/routing/app_routes.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/cubit/caregiver_cubit/caregiver_dashboard_cubit.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/cubit/caregiver_cubit/caregiver_dashboard_state.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/widgets/battery_level_card.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/widgets/camera_access_card.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/widgets/live_location_card.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/widgets/patient_info_card.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
-
+import '../../../../Core/routing/app_routes.dart';
+import '../../../../Core/themes/app_colors.dart';
+import '../../cubit/caregiver_cubit/caregiver_dashboard_cubit.dart';
+import '../../cubit/caregiver_cubit/caregiver_dashboard_state.dart';
 import 'all_patients_button.dart';
+import 'battery_level_card.dart';
+import 'camera_access_card.dart';
 import 'header_info.dart';
+import 'live_location_card.dart';
+import 'patient_info_card.dart';
 
 class CaregiverViewBody extends StatelessWidget {
   const CaregiverViewBody({super.key});

@@ -1,7 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/core/themes/app_styles.dart';
+
+import '../../../../Core/themes/app_styles.dart';
 
 class HeaderInfo extends StatefulWidget {
   const HeaderInfo({super.key});

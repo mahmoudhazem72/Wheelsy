@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/cubit/patient_home_cubit.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/cubit/patient_home_state.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/presentation/widgets/caregiver_card.dart';
-import 'package:wheelsy_version1_app/core/routing/app_routes.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
-import 'package:wheelsy_version1_app/core/themes/app_styles.dart';
+
+import '../../../../Core/routing/app_routes.dart';
+import '../../../../Core/themes/app_colors.dart';
+import '../../../../Core/themes/app_styles.dart';
+import '../../cubit/patient_home_cubit.dart';
+import '../../cubit/patient_home_state.dart';
+import 'caregiver_card.dart';
+
 
 class AllCaregiverViewBody extends StatelessWidget {
   const AllCaregiverViewBody({super.key});

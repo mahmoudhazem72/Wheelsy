@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/Core/themes/app_colors.dart';
-import 'package:wheelsy_version1_app/Core/themes/app_styles.dart';
+
+import '../../../../../Core/themes/app_colors.dart';
+import '../../../../../Core/themes/app_styles.dart';
+
 
 class OtpInput extends StatelessWidget {
   const OtpInput({

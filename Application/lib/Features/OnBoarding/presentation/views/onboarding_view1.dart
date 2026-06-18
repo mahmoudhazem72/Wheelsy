@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/core/constants/app_constants.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
-import 'package:wheelsy_version1_app/core/widgets/custom_button.dart';
-import 'package:wheelsy_version1_app/features/OnBoarding/presentation/views/onboarding_view2.dart';
-import 'package:wheelsy_version1_app/features/OnBoarding/presentation/widgets/animated_logo_container.dart';
-import 'package:wheelsy_version1_app/features/OnBoarding/presentation/widgets/description_title.dart';
-import 'package:wheelsy_version1_app/features/OnBoarding/presentation/widgets/onboarding_title.dart';
-
+import '../../../../Core/constants/app_constants.dart';
+import '../../../../Core/themes/app_colors.dart';
+import '../../../../Core/widgets/custom_button.dart';
+import '../widgets/animated_logo_container.dart';
+import '../widgets/description_title.dart';
 import '../widgets/modern_progress_indicator.dart';
+import '../widgets/onboarding_title.dart';
+import 'onboarding_view2.dart';
 
 class OnboardingView1 extends StatelessWidget {
   const OnboardingView1({super.key});

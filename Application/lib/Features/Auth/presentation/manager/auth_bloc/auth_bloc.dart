@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wheelsy_version1_app/Features/Auth/domain/repositories/auth_repo.dart';
-import 'package:wheelsy_version1_app/Features/Auth/presentation/manager/auth_bloc/auth_event.dart';
-import 'package:wheelsy_version1_app/Features/Auth/presentation/manager/auth_bloc/auth_state.dart';
+import '../../../domain/repositories/auth_repo.dart';
+import 'auth_event.dart';
+import 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepo _authRepo;

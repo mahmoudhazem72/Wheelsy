@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/widgets/camera_icon_with_text.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/widgets/request_camera_access_button.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/widgets/styled_card.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
-import 'package:wheelsy_version1_app/core/themes/app_styles.dart';
+
+import '../../../../Core/themes/app_colors.dart';
+import '../../../../Core/themes/app_styles.dart';
+import 'camera_icon_with_text.dart';
+import 'request_camera_access_button.dart';
+import 'styled_card.dart';
 
 class CameraAccessCard extends StatelessWidget {
   final String lastRequest;

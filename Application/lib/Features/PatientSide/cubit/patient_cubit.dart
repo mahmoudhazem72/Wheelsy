@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:camera/camera.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:wheelsy_version1_app/Core/helper/camera_stream_manager.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/cubit/patient_cubit_state.dart';
-import 'package:wheelsy_version1_app/Core/services/ble_service.dart';
+import '../../../Core/helper/camera_stream_manager.dart';
+import '../../../Core/services/ble_service.dart';
+import 'patient_cubit_state.dart';
 
 class CameraCubit extends Cubit<CameraState> {
   CameraCubit() : super(CameraInitial());

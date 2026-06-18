@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:wheelsy_version1_app/core/routing/app_routes.dart';
+
+import '../../../../../Core/routing/app_routes.dart';
 
 class CameraScanner extends StatefulWidget {
   const CameraScanner({super.key});

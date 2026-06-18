@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/cubit/all_patients_cubit/all_patients_state.dart';
-import 'package:wheelsy_version1_app/core/themes/app_styles.dart';
-
+import '../../../../Core/themes/app_styles.dart';
 import '../../cubit/all_patients_cubit/all_patients_cubit.dart';
+import '../../cubit/all_patients_cubit/all_patients_state.dart';
 
 class PatientsCount extends StatelessWidget {
   const PatientsCount({

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/Features/Auth/PatinetLogin/presentation/widgets/patient_login_view_body.dart';
+import '../widgets/patient_login_view_body.dart';
 
 class PatientLoginView extends StatelessWidget {
   PatientLoginView({super.key});

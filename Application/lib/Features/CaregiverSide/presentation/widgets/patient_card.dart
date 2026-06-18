@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wheelsy_version1_app/Core/utiles/models/patient_model.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/cubit/caregiver_cubit/caregiver_dashboard_cubit.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/cubit/caregiver_cubit/caregiver_dashboard_state.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
-
+import '../../../../Core/themes/app_colors.dart';
+import '../../../../Core/utiles/models/patient_model.dart';
+import '../../cubit/caregiver_cubit/caregiver_dashboard_cubit.dart';
 import 'active_icon.dart';
 import 'battery_percentage.dart';
 import 'location_place.dart';

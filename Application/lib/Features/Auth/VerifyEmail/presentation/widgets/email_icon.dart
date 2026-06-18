@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/Core/themes/app_colors.dart';
+
+import '../../../../../Core/themes/app_colors.dart';
 
 class EmailIcon extends StatelessWidget {
   const EmailIcon({

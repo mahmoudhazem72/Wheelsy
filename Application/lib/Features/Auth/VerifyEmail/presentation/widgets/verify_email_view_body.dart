@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/Core/themes/app_colors.dart';
-import 'package:wheelsy_version1_app/Core/themes/app_styles.dart';
-import 'package:wheelsy_version1_app/Features/Auth/VerifyEmail/presentation/widgets/code_numbers_place.dart';
-import 'package:wheelsy_version1_app/core/widgets/custom_button.dart';
-
+import '../../../../../Core/routing/app_routes.dart';
+import '../../../../../Core/themes/app_colors.dart';
+import '../../../../../Core/themes/app_styles.dart';
+import '../../../../../Core/widgets/custom_button.dart';
+import '../../../presentation/manager/auth_bloc/auth_bloc.dart';
+import '../../../presentation/manager/auth_bloc/auth_state.dart';
 import 'email_icon.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:wheelsy_version1_app/Core/routing/app_routes.dart';
-import 'package:wheelsy_version1_app/Features/Auth/presentation/manager/auth_bloc/auth_bloc.dart';
-import 'package:wheelsy_version1_app/Features/Auth/presentation/manager/auth_bloc/auth_state.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 

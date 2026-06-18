@@ -1,7 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:wheelsy_version1_app/Features/Auth/data/data_sources/auth_data_source.dart';
-import 'package:wheelsy_version1_app/Features/Auth/domain/entities/app_user.dart';
-import 'package:wheelsy_version1_app/Features/Auth/domain/repositories/auth_repo.dart';
+
+import '../../domain/entities/app_user.dart';
+import '../../domain/repositories/auth_repo.dart';
+import '../data_sources/auth_data_source.dart';
+
 
 class AuthRepoImpl implements AuthRepo {
   final AuthDataSource _authDataSource;

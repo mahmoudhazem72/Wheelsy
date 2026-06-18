@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/Features/Auth/CaregiverLogin/presentation/widgets/caregiver_login_view_body.dart';
+
+import '../widgets/caregiver_login_view_body.dart';
 
 
 class CaregiverLoginView extends StatelessWidget {

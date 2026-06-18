@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:wheelsy_version1_app/Features/Auth/domain/entities/app_user.dart';
+
+import '../../../domain/entities/app_user.dart';
 
 abstract class AuthState extends Equatable {
   const AuthState();

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/Core/themes/app_colors.dart';
-import 'package:wheelsy_version1_app/core/themes/app_styles.dart';
-
+import '../../../../Core/themes/app_colors.dart';
+import '../../../../Core/themes/app_styles.dart';
 import 'address_icon.dart';
 
 class AddressIconWithText extends StatelessWidget {

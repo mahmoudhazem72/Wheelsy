@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:wheelsy_version1_app/Core/themes/app_colors.dart';
+
+import '../../../../../Core/themes/app_colors.dart';
 
 class CodeNumbersPlace extends StatelessWidget {
   const CodeNumbersPlace({

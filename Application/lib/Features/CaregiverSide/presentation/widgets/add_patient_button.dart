@@ -1,8 +1,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:wheelsy_version1_app/core/routing/app_routes.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
+
+import '../../../../Core/routing/app_routes.dart';
+import '../../../../Core/themes/app_colors.dart';
+
 
 class AddPatientButton extends StatelessWidget {
   const AddPatientButton({

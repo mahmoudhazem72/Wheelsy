@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/cubit/patient_home_cubit.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/presentation/widgets/all_caregiver_view_body.dart';
+import '../../cubit/patient_home_cubit.dart';
+import '../widgets/all_caregiver_view_body.dart';
 
 class AllCaregiversView extends StatelessWidget {
   final PatientHomeCubit? homeCubit;

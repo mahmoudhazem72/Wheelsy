@@ -1,10 +1,8 @@
 import 'dart:developer';
-
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/Core/helper/model_helper_files/yolo_detection.dart';
-
 import 'camera_stream_manager.dart';
+import 'model_helper_files/yolo_detection.dart';
 
 class MyCameraPage extends StatefulWidget {
   const MyCameraPage({super.key});

@@ -7,7 +7,8 @@ import 'package:flutter/foundation.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 import 'package:opencv_dart/opencv_dart.dart' as cv;
 import 'package:image/image.dart' as img;
-import 'package:wheelsy_version1_app/Core/helper/model_helper_files/yolo_detection.dart';
+
+import 'yolo_detection.dart';
 
 // ---------------------------------------------------------------------------
 // Data model

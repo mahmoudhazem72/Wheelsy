@@ -1,4 +1,4 @@
-import 'package:wheelsy_version1_app/Features/Auth/domain/entities/app_user.dart';
+import '../entities/app_user.dart';
 
 abstract class AuthRepo {
   Future<AppUser> login(String email, String password);

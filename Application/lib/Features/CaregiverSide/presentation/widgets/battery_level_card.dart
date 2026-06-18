@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/widgets/battery_icon_with_text.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/widgets/styled_card.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
-import 'package:wheelsy_version1_app/core/themes/app_styles.dart';
-
+import '../../../../Core/themes/app_colors.dart';
+import '../../../../Core/themes/app_styles.dart';
+import 'battery_icon_with_text.dart';
 import 'battery_loading.dart';
+import 'styled_card.dart';
 
 class BatteryLevelCard extends StatelessWidget {
   final int batteryLevel;

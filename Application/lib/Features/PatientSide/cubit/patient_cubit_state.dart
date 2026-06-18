@@ -1,6 +1,7 @@
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/Core/helper/model_helper_files/yolo_detection.dart';
+
+import '../../../Core/helper/model_helper_files/yolo_detection.dart';
 
 abstract class CameraState {}
 

@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:wheelsy_version1_app/core/routing/app_routes.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
-import 'package:wheelsy_version1_app/core/themes/app_styles.dart';
-import 'package:wheelsy_version1_app/core/widgets/custom_button.dart';
-import 'package:wheelsy_version1_app/core/widgets/or_line_divider.dart';
-import 'package:wheelsy_version1_app/core/widgets/unified_input_field.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wheelsy_version1_app/Features/Auth/presentation/manager/auth_bloc/auth_bloc.dart';
-import 'package:wheelsy_version1_app/Features/Auth/presentation/manager/auth_bloc/auth_event.dart';
-import 'package:wheelsy_version1_app/Features/Auth/presentation/manager/auth_bloc/auth_state.dart';
+
+import '../../../../../Core/routing/app_routes.dart';
+import '../../../../../Core/themes/app_colors.dart';
+import '../../../../../Core/themes/app_styles.dart';
+import '../../../../../Core/widgets/custom_button.dart';
+import '../../../../../Core/widgets/or_line_divider.dart';
+import '../../../../../Core/widgets/unified_input_field.dart';
+import '../../../presentation/manager/auth_bloc/auth_bloc.dart';
+import '../../../presentation/manager/auth_bloc/auth_event.dart';
+import '../../../presentation/manager/auth_bloc/auth_state.dart';
+
 
 class PatientLoginViewBody extends StatelessWidget {
   const PatientLoginViewBody({

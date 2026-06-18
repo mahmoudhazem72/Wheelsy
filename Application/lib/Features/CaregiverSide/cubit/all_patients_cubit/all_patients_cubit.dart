@@ -2,7 +2,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wheelsy_version1_app/Core/utiles/models/patient_model.dart';
+import '../../../../Core/utiles/models/patient_model.dart';
 import 'all_patients_state.dart';
 
 class AllPatientsCubit extends Cubit<AllPatientsState> {

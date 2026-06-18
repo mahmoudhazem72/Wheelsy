@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/core/themes/app_styles.dart';
+import '../../../../Core/themes/app_styles.dart';
 
 class OnBoardingTitle extends StatelessWidget {
   const OnBoardingTitle({super.key, required this.titleText});

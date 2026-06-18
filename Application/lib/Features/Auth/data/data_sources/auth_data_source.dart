@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:wheelsy_version1_app/Features/Auth/domain/entities/app_user.dart';
+
+import '../../domain/entities/app_user.dart';
 
 class AuthDataSource {
   final FirebaseAuth _firebaseAuth;

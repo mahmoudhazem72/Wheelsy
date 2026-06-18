@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:test_emmergency/emergency/theme/app_colors.dart';
+import '../../../../Core/themes/app_colors.dart';
 
 class CancelAlertButton extends StatefulWidget {
   const CancelAlertButton({super.key, required this.onPressed});

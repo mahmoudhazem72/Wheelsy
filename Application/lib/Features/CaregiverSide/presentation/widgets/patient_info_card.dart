@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/cubit/caregiver_cubit/caregiver_dashboard_state.dart';
-import 'package:wheelsy_version1_app/Features/CaregiverSide/presentation/widgets/styled_card.dart';
-import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
-import 'package:wheelsy_version1_app/core/themes/app_styles.dart';
-
+import '../../../../Core/themes/app_colors.dart';
+import '../../../../Core/themes/app_styles.dart';
+import '../../cubit/caregiver_cubit/caregiver_dashboard_state.dart';
 import 'active_icon.dart';
 import 'person_icon.dart';
+import 'styled_card.dart';
 
 class PatientInfoCard extends StatelessWidget {
   final CaregiverDashboardLoaded state;
