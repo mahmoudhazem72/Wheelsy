@@ -8,12 +8,11 @@ list(APPEND FLUTTER_PLUGIN_LIST
   firebase_core
   permission_handler_windows
   record_windows
+  speech_to_text_windows
+  vosk_flutter
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST
-  opencv_dart
-  sherpa_onnx_windows
-  tflite_flutter
 )
 
 set(PLUGIN_BUNDLED_LIBRARIES)
