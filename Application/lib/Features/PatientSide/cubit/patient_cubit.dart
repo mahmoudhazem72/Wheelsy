@@ -1,4 +1,5 @@
-// camera_cubit.dart
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:camera/camera.dart';
@@ -14,6 +15,7 @@ class CameraCubit extends Cubit<CameraState> {
   CameraStreamManager? _streamManager;
   bool _setupInProgress = false;
 
+  // ── Initialize camera + ML Kit stream ──────────────────────────
   Future<void> initializeCamera() async {
     if (_setupInProgress) return;
     _setupInProgress = true;
@@ -21,7 +23,7 @@ class CameraCubit extends Cubit<CameraState> {
     try {
       emit(CameraLoading());
 
-      //? Request permissions
+      // Request permissions
       final cameraStatus = await Permission.camera.request();
       final micStatus = await Permission.microphone.request();
 
@@ -30,20 +32,20 @@ class CameraCubit extends Cubit<CameraState> {
         return;
       }
 
-      //? Stop any existing stream first
+      // Stop any existing stream first
       await stopStreaming();
 
       // Small delay to let native side settle after dispose
       await Future.delayed(const Duration(milliseconds: 300));
 
-      //? Get available cameras
+      // Get available cameras
       final cameras = await availableCameras();
       if (cameras.isEmpty) {
         emit(CameraError('No cameras found on this device'));
         return;
       }
 
-      //? Prefer back camera for object detection
+      // Prefer back camera for object detection
       final backCamera = cameras.firstWhere(
         (camera) => camera.lensDirection == CameraLensDirection.back,
         orElse: () => cameras.first,
@@ -52,8 +54,15 @@ class CameraCubit extends Cubit<CameraState> {
       final controller = CameraController(
         backCamera,
         ResolutionPreset.medium,
-        enableAudio: true,
-        imageFormatGroup: ImageFormatGroup.yuv420,
+        // ── CRITICAL: enableAudio must be false ──────────────────
+        // Keeping audio enabled locks the hardware microphone on
+        // Android, which prevents the Vosk/STT voice engine from
+        // capturing audio simultaneously. Setting it false releases
+        // the mic so both camera and voice streams can run together.
+        enableAudio: false,
+        imageFormatGroup: Platform.isAndroid
+            ? ImageFormatGroup.nv21
+            : ImageFormatGroup.bgra8888,
       );
 
       try {
@@ -70,20 +79,21 @@ class CameraCubit extends Cubit<CameraState> {
         return;
       }
 
-      //? Set up YOLO stream manager
+      // Set up ML Kit stream manager
       final streamManager = CameraStreamManager(
         onObjectsDetected: (detections, imageSize) {
           if (isClosed) return;
 
-          debugPrint('==== YOLO raw detections count: ${detections.length} ====');
+          debugPrint(
+              '==== ML Kit raw detections count: ${detections.length} ====');
 
           if (detections.isNotEmpty) {
             final categories = detections.map((e) {
-               debugPrint('YOLO detected raw label: "${e.label}"');
-               return _getCategoryForClass(e.label);
+              debugPrint('ML Kit detected raw label: "${e.label}"');
+              return _getCategoryForClass(e.label);
             }).toSet();
             final categoryString = categories.join(',');
-            debugPrint('YOLO sending to ESP: "$categoryString"');
+            debugPrint('ML Kit sending to ESP: "$categoryString"');
             BleService().sendPayload(categoryString.codeUnits);
           }
 
@@ -124,6 +134,7 @@ class CameraCubit extends Cubit<CameraState> {
     }
   }
 
+  // ── Stop the image stream (does NOT dispose the controller) ────
   Future<void> stopStreaming() async {
     final controller = _controller;
     final streamManager = _streamManager;
@@ -152,6 +163,7 @@ class CameraCubit extends Cubit<CameraState> {
     }
   }
 
+  // ── Toggle mic (state only — ASR widget handles its own stream) ─
   void toggleMic() {
     final currentState = state;
     if (currentState is CameraReady) {
@@ -159,10 +171,37 @@ class CameraCubit extends Cubit<CameraState> {
     }
   }
 
-  void toggleCamera() {
+  // ── Toggle camera on/off ────────────────────────────────────────
+  // When the user turns the camera OFF we pause the ML Kit image
+  // stream so we stop burning CPU/GPU and stop sending obstacle
+  // payloads to the ESP32. We keep the CameraController alive so
+  // the camera hardware is not fully released (fast resume).
+  //
+  // When the user turns it back ON we resume the image stream.
+  Future<void> toggleCamera() async {
     final currentState = state;
-    if (currentState is CameraReady) {
-      emit(currentState.copyWith(isCameraOn: !currentState.isCameraOn));
+    if (currentState is! CameraReady) return;
+
+    final controller = _controller;
+    final streamManager = _streamManager;
+
+    if (controller == null || streamManager == null) return;
+    if (!controller.value.isInitialized) return;
+
+    if (currentState.isCameraOn) {
+      // ── Turning OFF ────────────────────────────────────────────
+      // Pause the frame stream — isStreamingImages guard is inside stop()
+      await streamManager.stop(controller);
+      emit(currentState.copyWith(
+        isCameraOn: false,
+        detections: const [],          // clear stale overlays
+        imageSize: Size.zero,
+      ));
+    } else {
+      // ── Turning ON ─────────────────────────────────────────────
+      // Resume frame stream — isStreamingImages guard is inside start()
+      await streamManager.start(controller);
+      emit(currentState.copyWith(isCameraOn: true));
     }
   }
 
@@ -179,24 +218,38 @@ class CameraCubit extends Cubit<CameraState> {
     return super.close();
   }
 
+  // ── Object-class → ESP32 category mapper ───────────────────────
   String _getCategoryForClass(String rawLabel) {
-    String label = rawLabel;
-    if (rawLabel.contains(':')) {
-      label = rawLabel.split(':').last.trim();
+    // Strip the BOX_ prefix that object-detection labels carry
+    String label = rawLabel.startsWith('BOX_')
+        ? rawLabel.replaceFirst('BOX_', '')
+        : rawLabel;
+
+    if (label.contains(':')) {
+      label = label.split(':').last.trim();
     } else {
-      label = rawLabel.trim();
+      label = label.trim();
     }
-  
-    const animals = {'bird', 'cat', 'dog', 'horse', 'sheep', 'cow', 'elephant', 'bear', 'zebra', 'giraffe'};
-    const vehicles = {'bicycle', 'car', 'motorcycle', 'airplane', 'bus', 'train', 'truck', 'boat'};
-    const street = {'traffic light', 'fire hydrant', 'stop sign', 'parking meter', 'bench'};
+
+    const animals = {
+      'bird', 'cat', 'dog', 'horse', 'sheep', 'cow',
+      'elephant', 'bear', 'zebra', 'giraffe'
+    };
+    const vehicles = {
+      'bicycle', 'car', 'motorcycle', 'airplane',
+      'bus', 'train', 'truck', 'boat'
+    };
+    const street = {
+      'traffic light', 'fire hydrant', 'stop sign',
+      'parking meter', 'bench'
+    };
     const person = {'person'};
-    
+
     if (animals.contains(label)) return 'A';
     if (vehicles.contains(label)) return 'V';
     if (person.contains(label)) return 'P';
     if (street.contains(label)) return 'S';
-    
-    return 'O'; // Other Objects
+
+    return 'O'; // Other objects
   }
 }
