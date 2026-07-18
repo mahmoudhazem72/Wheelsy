@@ -26,7 +26,11 @@ class PatientCameraPreview extends StatelessWidget {
           if (!state.isCameraOn) {
             return PatientCameraOffState();
           }
-          return CameraPreviewState(cameraController: state.controller);
+          return CameraPreviewState(
+            cameraController: state.controller,
+            detections: state.detections,
+            imageSize: state.imageSize,
+          );
         }
 
         return PatientCameraLoading();

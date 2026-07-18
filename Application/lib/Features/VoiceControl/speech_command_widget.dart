@@ -25,6 +25,8 @@ class _SpeechCommandWidgetState extends State<SpeechCommandWidget> {
   String _finalText = '';
   String _partialText = '';
   String _error = '';
+  double _progress = 0.0;
+  StreamSubscription<double>? _progressSub;
 
   int _lastMatchIndex = 0;
   bool _resetNextScan = false;
@@ -52,6 +54,9 @@ class _SpeechCommandWidgetState extends State<SpeechCommandWidget> {
   }
 
   Future<void> _loadModel() async {
+    _progressSub = _asr.downloadProgress.listen((p) {
+      if (mounted) setState(() => _progress = p);
+    });
     try {
       await _asr.initialize();
       if (mounted) {
@@ -887,6 +892,7 @@ class _SpeechCommandWidgetState extends State<SpeechCommandWidget> {
 
   @override
   void dispose() {
+    _progressSub?.cancel();
     _commandTimer?.cancel();
     _audio.dispose();
     _asr.dispose();
@@ -924,6 +930,19 @@ class _SpeechCommandWidgetState extends State<SpeechCommandWidget> {
               'Error loading model:\n$_error',
               style: const TextStyle(color: Colors.redAccent, fontSize: 13),
               textAlign: TextAlign.center,
+            )
+          : _state == _State.loading 
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 10, width: 10, child: CircularProgressIndicator(strokeWidth: 2)),
+                const SizedBox(height: 8),
+                Text(
+                  'Downloading/Loading AI:\n${(_progress * 100).toStringAsFixed(1)}%',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white54, fontSize: 12),
+                ),
+              ],
             )
           : !hasText
           ? Text(
