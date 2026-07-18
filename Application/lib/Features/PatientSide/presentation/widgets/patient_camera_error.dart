@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wheelsy_version1_app/Features/PatientSide/cubit/patient_cubit.dart';
+import '../../../../Features/vision_detection/cubit/vision_detection_cubit.dart';
 
 class PatientCameraError extends StatelessWidget {
   const PatientCameraError({super.key, required this.message});
@@ -36,7 +36,7 @@ class PatientCameraError extends StatelessWidget {
             ),
             SizedBox(height: 16),
             ElevatedButton(
-              onPressed: () => context.read<CameraCubit>().initializeCamera(),
+              onPressed: () => context.read<VisionDetectionCubit>().initializeCamera(),
               child: Text('Retry'),
             ),
           ],

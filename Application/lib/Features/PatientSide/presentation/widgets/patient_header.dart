@@ -9,8 +9,6 @@ import 'package:wheelsy_version1_app/core/themes/app_colors.dart';
 import 'package:wheelsy_version1_app/core/themes/app_styles.dart';
 import 'package:wheelsy_version1_app/Core/services/ble_service.dart';
 
-import '../../../../Core/routing/app_routes.dart';
-
 class PatientHeader extends StatelessWidget {
   const PatientHeader({super.key});
 

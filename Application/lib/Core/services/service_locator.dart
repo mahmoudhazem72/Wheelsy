@@ -6,15 +6,18 @@ import '../../Features/Auth/data/data_sources/auth_data_source.dart';
 import '../../Features/Auth/data/repositories_impl/auth_repo_impl.dart';
 import '../../Features/Auth/domain/repositories/auth_repo.dart';
 import '../../Features/Auth/presentation/manager/auth_bloc/auth_bloc.dart';
+import '../../Features/voice_recognition/data/voice_recognition_service.dart';
+import '../../Features/vision_detection/data/vision_detection_service.dart';
+import 'ai_coordinator_service.dart';
 
 final sl = GetIt.instance;
 
 void setupServiceLocator() {
-  // Firebase Singletons
+  // ── Firebase ──────────────────────────────────────────────────────────────
   sl.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
   sl.registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance);
 
-  // Data Sources
+  // ── Data Sources ──────────────────────────────────────────────────────────
   sl.registerLazySingleton<AuthDataSource>(
     () => AuthDataSource(
       firebaseAuth: sl<FirebaseAuth>(),
@@ -22,14 +25,32 @@ void setupServiceLocator() {
     ),
   );
 
-  // Repositories
+  // ── Repositories ──────────────────────────────────────────────────────────
   sl.registerLazySingleton<AuthRepo>(
     () => AuthRepoImpl(authDataSource: sl<AuthDataSource>()),
   );
 
-  // BLoCs (Factory so new instances can be created if needed, or singleton if app-wide state is desired. Using Factory for BLoC is standard unless it's a global app auth state, which we want here to check login status globally).
-  // Actually, we'll register it as a Factory, but provide it globally via MultiBlocProvider.
+  // ── Auth Bloc ─────────────────────────────────────────────────────────────
   sl.registerFactory<AuthBloc>(
     () => AuthBloc(authRepo: sl<AuthRepo>()),
+  );
+
+  // ── AI Services (lazy singletons — initialized only when first accessed) ──
+  //
+  // Each service is a true singleton: one instance for the entire app lifetime.
+  // They survive orientation changes, notification shades, and BLE events.
+
+  sl.registerLazySingleton<VoiceRecognitionService>(
+    () => VoiceRecognitionServiceImpl(),
+  );
+
+  sl.registerLazySingleton<VisionDetectionService>(
+    () => VisionDetectionServiceImpl(),
+  );
+
+  // AiCoordinatorService self-manages its singleton via factory constructor.
+  // Registering it here gives cubit/widget access through sl<AiCoordinatorService>().
+  sl.registerLazySingleton<AiCoordinatorService>(
+    () => AiCoordinatorService(),
   );
 }

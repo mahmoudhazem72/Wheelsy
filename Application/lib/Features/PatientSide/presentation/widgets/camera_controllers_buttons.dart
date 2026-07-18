@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../Core/routing/app_router.dart';
 import '../../../../Core/routing/app_routes.dart';
-import '../../../VoiceControl/speech_command_widget.dart';
-import '../../cubit/patient_cubit.dart';
-import '../../cubit/patient_cubit_state.dart';
+import '../../../../Core/services/ai_coordinator_service.dart';
+import '../../../../Features/vision_detection/cubit/vision_detection_cubit.dart';
+import '../../../../Features/vision_detection/cubit/vision_detection_state.dart';
+import '../../../../Features/voice_recognition/cubit/voice_recognition_cubit.dart';
+import '../../../../Features/voice_recognition/cubit/voice_recognition_state.dart';
 import 'custom_camera_button.dart';
 
 class CameraControllerButtons extends StatelessWidget {
@@ -14,47 +15,56 @@ class CameraControllerButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<CameraCubit, CameraState>(
-      builder: (context, state) {
-        if (state is! CameraReady) {
-          return Container(); //? Hide controls when camera not ready
+    return BlocBuilder<VisionDetectionCubit, VisionDetectionState>(
+      builder: (context, visionState) {
+        if (visionState is! VisionDetectionActive) {
+          return const SizedBox.shrink();
         }
 
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: SpeechCommandWidget(isMicOn: state.isMicOn),
-            ),
-            Container(
-              padding: const EdgeInsets.all(24),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  CustomCameraButton(
-                    icon: state.isCameraOn ? Icons.videocam : Icons.videocam_off,
-                    text: 'Camera ${state.isCameraOn ? 'On' : 'Off'}',
-                    isActive: state.isCameraOn,
-                    onTap: () => context.read<CameraCubit>().toggleCamera(),
-                  ),
+        return BlocBuilder<VoiceRecognitionCubit, VoiceRecognitionState>(
+          builder: (context, voiceState) {
+            final isMicOn = voiceState is VoiceRecognitionListening;
+            final isCameraOn = visionState.isCameraOn;
 
-                  CustomCameraButton(
-                    icon: state.isMicOn ? Icons.mic : Icons.mic_off,
-                    text: 'Mic ${state.isMicOn ? 'On' : 'Off'}',
-                    isActive: state.isMicOn,
-                    onTap: () => context.read<CameraCubit>().toggleMic(),
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(24),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      CustomCameraButton(
+                        icon: isCameraOn ? Icons.videocam : Icons.videocam_off,
+                        text: 'Camera ${isCameraOn ? 'On' : 'Off'}',
+                        isActive: isCameraOn,
+                        onTap: () {
+                          context.read<VisionDetectionCubit>().toggleCamera();
+                        },
+                      ),
+                      CustomCameraButton(
+                        icon: isMicOn ? Icons.mic : Icons.mic_off,
+                        text: 'Mic ${isMicOn ? 'On' : 'Off'}',
+                        isActive: isMicOn,
+                        onTap: () {
+                          context.read<VoiceRecognitionCubit>().toggleListening(!isMicOn);
+                        },
+                      ),
+                      CustomCameraButton(
+                        icon: Icons.emergency_outlined,
+                        text: 'Emergency',
+                        isActive: true,
+                        onTap: () {
+                          AiCoordinatorService().emergencyStop(reason: 'manual button');
+                          context.go(AppRoutes.emergency);
+                        },
+                      ),
+                    ],
                   ),
-                  CustomCameraButton(
-                    icon: Icons.emergency_outlined,
-                    text: 'Emergency',
-                    isActive: true,
-                    onTap:()=> context.go(AppRoutes.emergency),
-                  ),
-                ],
-              ),
-            ),
-          ],
+                ),
+              ],
+            );
+          },
         );
       },
     );
